@@ -69,10 +69,10 @@ h1{
   display:grid;place-items:center;
   cursor:pointer;
   box-shadow:0 24px 60px -20px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07);
-  transition:transform .08s ease, box-shadow .2s ease;
+  transition:box-shadow .12s ease, filter .12s ease;
   margin:6px 0;
 }
-.tap:active{transform:scale(.975)}
+.tap:active{box-shadow:inset 0 0 0 2px rgba(232,196,122,.30), inset 0 0 70px rgba(0,0,0,.45), 0 24px 60px -20px rgba(0,0,0,.9)}
 .tap:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
 .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:6}

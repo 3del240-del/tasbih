@@ -1,4 +1,4 @@
-var CACHE = 'tasbih-v4';
+var CACHE = 'tasbih-v5';
 var ASSETS = [
   './',
   './index.html',
