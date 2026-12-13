@@ -46,7 +46,7 @@
     el.count.textContent = ar(state.count);
     var pct = Math.min(state.count / state.target, 1);
     el.ring.style.strokeDashoffset = String(RING * (1 - pct));
-    el.ring.style.opacity = pct > 0 ? '1' : '0';
+    el.ring.style.opacity = pct >= 0.02 ? '1' : '0';
     el.tap.classList.toggle('done', done);
     el.left.textContent = done ? 'تم الورد ✓' : 'باقي ' + ar(state.target - state.count);
     el.chips.forEach(function (c) {
