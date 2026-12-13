@@ -1,0 +1,128 @@
+:root{
+  --bg:#08150f;
+  --bg2:#0e2419;
+  --gold:#e8c47a;
+  --gold-soft:#f4dfb2;
+  --ink:#f2ead9;
+  --muted:#9db3a6;
+  --ring:703.72px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(120% 70% at 50% 0%, #16352a 0%, rgba(8,21,15,0) 60%),
+    radial-gradient(90% 60% at 50% 110%, #123024 0%, rgba(8,21,15,0) 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic','Noto Naskh Arabic',system-ui,-apple-system,sans-serif;
+  overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+}
+.app{
+  height:100dvh;
+  min-height:100%;
+  padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 18px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.head{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+h1{
+  margin:0;
+  font-size:1rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--gold);
+  opacity:.85;
+}
+.dhikr{
+  margin:0;
+  font-size:clamp(1.05rem,4.6vw,1.45rem);
+  line-height:2;
+  font-weight:600;
+  color:var(--ink);
+  max-width:22ch;
+  text-wrap:balance;
+}
+.targets{display:flex;gap:10px;background:rgba(255,255,255,.04);padding:6px;border-radius:999px;border:1px solid rgba(232,196,122,.14)}
+.chip{
+  appearance:none;border:0;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:1.05rem;font-weight:600;
+  padding:9px 26px;border-radius:999px;cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+.chip[aria-pressed="true"]{background:rgba(232,196,122,.16);color:var(--gold-soft);box-shadow:0 0 0 1px rgba(232,196,122,.35) inset}
+.tap{
+  position:relative;
+  width:clamp(232px,74vw,300px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid rgba(232,196,122,.22);
+  background:
+    radial-gradient(75% 75% at 50% 30%, #1d4433 0%, #10291d 55%, #0a1a12 100%);
+  color:inherit;font-family:inherit;
+  display:grid;place-items:center;
+  cursor:pointer;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .08s ease, box-shadow .2s ease;
+  margin:6px 0;
+}
+.tap:active{transform:scale(.975)}
+.tap:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring-bg{stroke:rgba(232,196,122,.12)}
+.ring-fg{
+  stroke:var(--gold);
+  stroke-linecap:round;
+  stroke-dasharray:var(--ring);
+  stroke-dashoffset:var(--ring);
+  transition:stroke-dashoffset .25s ease, stroke .25s ease;
+  filter:drop-shadow(0 0 6px rgba(232,196,122,.45));
+}
+.count{
+  font-size:clamp(3.2rem,17vw,4.6rem);
+  font-weight:700;
+  line-height:1;
+  color:var(--gold-soft);
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 26px rgba(232,196,122,.28);
+  margin-top:-14px;
+}
+.left{
+  position:absolute;
+  bottom:23%;
+  font-size:.95rem;
+  color:var(--muted);
+  letter-spacing:.02em;
+}
+.tap.done .ring-fg{stroke:var(--gold-soft);filter:drop-shadow(0 0 14px rgba(244,223,178,.8))}
+.tap.done .count{color:#fff6e0}
+.foot{display:flex;justify-content:center;width:100%;padding-bottom:4px}
+.reset{
+  appearance:none;font-family:inherit;font-size:1rem;
+  color:var(--muted);background:transparent;
+  border:1px solid rgba(255,255,255,.14);
+  padding:11px 34px;border-radius:999px;cursor:pointer;
+  transition:color .18s,border-color .18s,background .18s;
+}
+.reset.armed{color:#ffb4a2;border-color:rgba(255,120,90,.6);background:rgba(255,120,90,.1)}
+.toast{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);
+  transform:translate(-50%,16px);
+  background:rgba(232,196,122,.14);
+  border:1px solid rgba(232,196,122,.4);
+  color:var(--gold-soft);
+  padding:10px 22px;border-radius:999px;font-size:.98rem;font-weight:600;
+  opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  backdrop-filter:blur(6px);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
